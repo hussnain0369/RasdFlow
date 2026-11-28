@@ -36,7 +36,7 @@ const plumbingMessage = enquiryMessage('plumbing', lang);
 const service = serviceJsonLd({ name: c.h1, description: c.meta.description, url: absoluteUrl(path('plumbing', lang)), siteUrl, lang });
 ---
 <BaseLayout lang={lang} page="plumbing" title={c.meta.title} description={c.meta.description} jsonLd={[service]} whatsappMessage={plumbingMessage}>
-  <PageHero lang={lang} page="plumbing" h1={c.h1} intro={c.intro} image={repairPhoto} imageAlt={c.imageAlt} imageFocus="45% 50%" whatsappMessage={plumbingMessage} />
+  <PageHero lang={lang} page="plumbing" h1={c.h1} intro={c.intro} image={repairPhoto} imageAlt={c.imageAlt} imageFocus="45% 50%" whatsappMessage={plumbingMessage} variant="service" />
 
   <section class="section" aria-labelledby="work-title">
     <div class="wrap">

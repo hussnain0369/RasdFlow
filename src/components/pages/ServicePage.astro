@@ -60,7 +60,7 @@ const specificTitle = detection
   : lang === 'ar' ? 'خدمة إصلاح متخصصة' : 'Specific Repair Service';
 ---
 <BaseLayout lang={lang} page={kind} title={c.meta.title} description={c.meta.description} jsonLd={[service]}>
-  <PageHero lang={lang} page={kind} h1={c.h1} intro={c.intro} image={image} imageAlt={c.imageAlt} imageFocus={detection ? '62% 45%' : '45% 50%'} whatsappMessage={enquiryMessage(kind, lang)} qa={c.heroQa} />
+  <PageHero lang={lang} page={kind} h1={c.h1} intro={c.intro} image={image} imageAlt={c.imageAlt} imageFocus={detection ? '62% 45%' : '45% 50%'} whatsappMessage={enquiryMessage(kind, lang)} qa={c.heroQa} variant="service" />
 
   <div class:list={['section', { 'section--joined': !detection }]}>
     <div class="wrap">

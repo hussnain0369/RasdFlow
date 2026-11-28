@@ -46,7 +46,7 @@ const service = serviceJsonLd({
 });
 ---
 <BaseLayout lang={lang} page={kind} title={c.meta.title} description={c.meta.description} jsonLd={[service]}>
-  <PageHero lang={lang} page={kind} h1={c.h1} intro={c.intro} image={img.src} imageAlt={c.imageAlt} imageFocus={img.focus} whatsappMessage={enquiryMessage(kind, lang)} />
+  <PageHero lang={lang} page={kind} h1={c.h1} intro={c.intro} image={img.src} imageAlt={c.imageAlt} imageFocus={img.focus} whatsappMessage={enquiryMessage(kind, lang)} variant="service" />
 
   <div class="section">
     <div class="wrap">

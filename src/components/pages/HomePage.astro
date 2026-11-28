@@ -6,6 +6,7 @@ import Faq from '../Faq.astro';
 import CtaBand from '../CtaBand.astro';
 import EngineerTeaser from '../EngineerTeaser.astro';
 import Illustration from '../Illustration.astro';
+import HeroCtas from '../HeroCtas.astro';
 import MethodList from '../MethodList.astro';
 import ProofSections from '../ProofSections.astro';
 import ReviewsSection from '../ReviewsSection.astro';
@@ -41,31 +42,8 @@ const ms = methodsSection[lang];
           <span class="accent">{c.h1Accent}</span>
         </h1>
         <p class="lede">{c.intro}</p>
-        <div class="hero-actions" data-hides-fab>
-          {
-            (contact.phone || wa) ? (
-              <div class="hero-ctas">
-                {contact.phone && (
-                  <a class="hero-btn hero-btn--call" href={contact.phone.href} data-contact="call" title={contact.phone.display}>
-                    <Icon name="phone" />
-                    <span>{c.ctaCall}</span>
-                  </a>
-                )}
-                {wa && (
-                  <a class="hero-btn hero-btn--wa" href={wa} data-contact="whatsapp" rel="noopener" target="_blank">
-                    <Icon name="chat" />
-                    <span>{c.ctaWa}</span>
-                  </a>
-                )}
-              </div>
-            ) : (
-              <div class="hero-ctas">
-                <a class="hero-btn hero-btn--call" href={path('contact', lang)}>
-                  <span>{c.ctaPrimary}</span>
-                </a>
-              </div>
-            )
-          }
+        <div class="hero-actions" data-hero-actions>
+          <HeroCtas lang={lang} callLabel={c.ctaCall} whatsappLabel={c.ctaWa} fallback={{ href: path('contact', lang), label: c.ctaPrimary }} />
           {
             (contact.phone || wa) && (
               <a class="hero-link" href={path('contact', lang)}>
@@ -291,55 +269,6 @@ const ms = methodsSection[lang];
     margin-block-start: 2rem;
     max-width: 30rem;
   }
-  /* Two primary actions side by side when each can be at least 10rem; stacked below that */
-  .hero-ctas {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  }
-  :global([dir='rtl']) .hero-ctas {
-    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
-  }
-  .hero-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    min-height: 3.5rem;
-    padding: 0.6rem 0.75rem;
-    white-space: nowrap;
-    border-radius: 999px;
-    font-size: 1rem;
-    font-weight: 750;
-    line-height: 1.2;
-    text-align: center;
-    text-decoration: none;
-    transition: background-color 0.15s ease;
-  }
-  .hero-btn :global(svg) {
-    width: 1.2rem;
-    height: 1.2rem;
-    flex: none;
-  }
-  /* Darkened water blue and WhatsApp green keep white text at AA contrast */
-  .hero-btn--call {
-    background: #0a79c2;
-    color: var(--white);
-    box-shadow: 0 8px 22px rgba(8, 135, 218, 0.3);
-  }
-  .hero-btn--call:hover {
-    background: var(--blue-text);
-    color: var(--white);
-  }
-  .hero-btn--wa {
-    background: #138b4f;
-    color: var(--white);
-  }
-  .hero-btn--wa:hover {
-    background: #0f7542;
-    color: var(--white);
-  }
-  .hero-btn:focus-visible,
   .hero-link:focus-visible {
     outline: 3px solid var(--white);
     outline-offset: 3px;
@@ -366,13 +295,6 @@ const ms = methodsSection[lang];
   }
   :global([dir='rtl']) .hero-link :global(.arrow) {
     transform: scaleX(-1);
-  }
-  @media (min-width: 48rem) {
-    .hero-btn {
-      min-height: 3.75rem;
-      padding-inline: 1.1rem;
-      font-size: 1.125rem;
-    }
   }
   .hero-media :global(.hero-img) {
     width: 100%;

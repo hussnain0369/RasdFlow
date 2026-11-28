@@ -1,0 +1,113 @@
+---
+/**
+ * Large Call / WhatsApp buttons used in the dark homepage-style hero (homepage and service pages).
+ * Only configured methods render. Nothing renders when neither is configured.
+ */
+import Icon from './Icon.astro';
+import { contact, whatsappHref } from '../config/business';
+import type { Lang } from '../i18n/routes';
+import { content } from '../content/pages';
+
+interface Props {
+  lang: Lang;
+  callLabel?: string;
+  whatsappLabel?: string;
+  /** Page-specific ready-to-send WhatsApp message. */
+  whatsappMessage?: string;
+  /** Shown instead when neither Call nor WhatsApp is configured. */
+  fallback?: { href: string; label: string };
+}
+const { lang, callLabel, whatsappLabel, whatsappMessage, fallback } = Astro.props;
+// Same short labels as the homepage hero, so both buttons fit side by side on phones.
+const home = content[lang].home;
+const wa = whatsappHref(lang, whatsappMessage);
+---
+{
+  (contact.phone || wa) && (
+    <div class="hero-ctas">
+      {contact.phone && (
+        <a class="hero-btn hero-btn--call" href={contact.phone.href} data-contact="call" title={contact.phone.display}>
+          <Icon name="phone" />
+          <span>{callLabel ?? home.ctaCall}</span>
+        </a>
+      )}
+      {wa && (
+        <a class="hero-btn hero-btn--wa" href={wa} data-contact="whatsapp" rel="noopener" target="_blank">
+          <Icon name="chat" />
+          <span>{whatsappLabel ?? home.ctaWa}</span>
+        </a>
+      )}
+    </div>
+  )
+}
+{
+  !(contact.phone || wa) && fallback && (
+    <div class="hero-ctas">
+      <a class="hero-btn hero-btn--call" href={fallback.href}>
+        <span>{fallback.label}</span>
+      </a>
+    </div>
+  )
+}
+
+<style>
+  /* Two primary actions side by side when each can be at least 9.5rem; stacked below that */
+  .hero-ctas {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  }
+  :global([dir='rtl']) .hero-ctas {
+    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  }
+  .hero-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 3.5rem;
+    padding: 0.6rem 0.75rem;
+    white-space: nowrap;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .hero-btn :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+  }
+  /* Darkened water blue and WhatsApp green keep white text at AA contrast */
+  .hero-btn--call {
+    background: #0a79c2;
+    color: var(--white);
+    box-shadow: 0 8px 22px rgba(8, 135, 218, 0.3);
+  }
+  .hero-btn--call:hover {
+    background: var(--blue-text);
+    color: var(--white);
+  }
+  .hero-btn--wa {
+    background: #138b4f;
+    color: var(--white);
+  }
+  .hero-btn--wa:hover {
+    background: #0f7542;
+    color: var(--white);
+  }
+  .hero-btn:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+  }
+  @media (min-width: 48rem) {
+    .hero-btn {
+      min-height: 3.75rem;
+      padding-inline: 1.1rem;
+      font-size: 1.125rem;
+    }
+  }
+</style>
