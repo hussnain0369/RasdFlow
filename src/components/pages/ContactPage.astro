@@ -19,9 +19,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const c = content[lang].contact;
-const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, c.message) : null;
+const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang) : null;
 ---
-<BaseLayout lang={lang} page="contact" title={c.meta.title} description={c.meta.description} whatsappMessage={c.message}>
+<BaseLayout lang={lang} page="contact" title={c.meta.title} description={c.meta.description}>
   <PageHero lang={lang} page="contact" h1={c.h1} intro={c.intro}>
     <Fragment slot="actions">
       {
@@ -41,7 +41,7 @@ const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, c.mes
   <section class="section">
     <div class:list={['wrap', 'contact-grid', { 'with-form': formEnabled }]}>
       <div class="side">
-        <ContactMethods lang={lang} notice={!formEnabled} whatsappMessage={c.message} />
+        <ContactMethods lang={lang} notice={!formEnabled} />
       </div>
       {formEnabled && <div><EnquiryForm lang={lang} /></div>}
     </div>

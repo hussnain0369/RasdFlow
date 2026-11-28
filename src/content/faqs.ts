@@ -74,7 +74,7 @@ const en: FaqsPage = {
         },
         {
           q: 'What should my first message say?',
-          a: 'Your district, what you noticed and where. For example: “I’m in [district]. I noticed [problem] in [location].” Add when it started and whether the source is already known.',
+          a: 'You don’t need to write one. Each WhatsApp button on this site opens a ready-to-send message for the service you chose, so you only need to tap Send. We then reply and ask for the details we need, such as your district and photos.',
           links: [{ page: 'contact', label: 'Contact LeakFix' }],
         },
         {
@@ -162,7 +162,7 @@ const ar: FaqsPage = {
         },
         {
           q: 'ماذا أكتب في رسالتي الأولى؟',
-          a: 'اسم الحي، وما لاحظته، وأين. مثلًا: «أنا في حي [الحي]. لاحظت [المشكلة] في [المكان].» وأضف متى بدأت المشكلة، وهل مصدرها معروف.',
+          a: 'لا تحتاج إلى كتابة شيء. كل زر واتساب في الموقع يفتح رسالة جاهزة للخدمة التي اخترتها، فما عليك إلا الضغط على إرسال. ثم نرد عليك ونسألك عن التفاصيل التي نحتاجها، مثل اسم الحي والصور.',
           links: [{ page: 'contact', label: 'تواصل مع LeakFix' }],
         },
         {

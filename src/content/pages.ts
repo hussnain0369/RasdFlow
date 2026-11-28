@@ -547,8 +547,6 @@ const areasEn = {
   listedIntro: 'LeakFix regularly serves these districts in Riyadh:',
   listedOther: 'District not listed? Send it with a short description of the problem on WhatsApp, and we’ll confirm whether a visit is available.',
   action: 'Check my district on WhatsApp',
-  /** Pre-filled WhatsApp message. */
-  message: 'Hi LeakFix, do you cover [district] in Riyadh? The problem is [short description].',
 };
 
 const areasAr: typeof areasEn = {
@@ -563,7 +561,6 @@ const areasAr: typeof areasEn = {
   listedIntro: 'تخدم LeakFix بانتظام هذه الأحياء في الرياض:',
   listedOther: 'حيّك غير موجود في القائمة؟ أرسل اسمه مع وصف مختصر للمشكلة عبر واتساب، وسنؤكد لك إمكانية الزيارة.',
   action: 'استفسر عن التغطية في حيّك',
-  message: 'السلام عليكم، هل تغطون حي [اسم الحي] في الرياض؟ المشكلة: [وصف مختصر].',
 };
 
 const aboutEn = {
@@ -638,8 +635,6 @@ const contactEn = {
   h1: 'Contact LeakFix',
   intro: 'Tell us about your water leak and where the property is located in Riyadh.',
   action: 'Describe your problem on WhatsApp',
-  /** Pre-filled WhatsApp message opened by the Contact page button. */
-  message: 'Hi LeakFix, I’m in [district] in Riyadh. I noticed [problem] in [location].',
 };
 
 const contactAr: typeof contactEn = {
@@ -651,7 +646,6 @@ const contactAr: typeof contactEn = {
   h1: 'تواصل مع LeakFix',
   intro: 'أخبرنا عن تسرب المياه وموقع العقار في الرياض.',
   action: 'اشرح مشكلتك عبر واتساب',
-  message: 'السلام عليكم، أنا في حي [اسم الحي] بالرياض. لاحظت [المشكلة] في [المكان].',
 };
 
 export const content = {

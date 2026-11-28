@@ -11,6 +11,7 @@ import RelatedLinks from '../RelatedLinks.astro';
 import { content } from '../../content/pages';
 import { path, type Lang } from '../../i18n/routes';
 import { business, contact, whatsappHref } from '../../config/business';
+import { enquiryMessage } from '../../content/enquiries';
 
 interface Props {
   lang: Lang;
@@ -19,7 +20,7 @@ const { lang } = Astro.props;
 const c = content[lang].areas;
 const districts = business.serviceDistricts.map((d) => d[lang]);
 const listed = districts.length > 0;
-const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, c.message) : null;
+const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, enquiryMessage('areas', lang)) : null;
 // Without WhatsApp, the one action falls back to the contact page.
 const action = wa
   ? { href: wa, label: c.action, attrs: { 'data-contact': 'whatsapp', rel: 'noopener', target: '_blank' } }

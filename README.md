@@ -38,6 +38,7 @@ SITE_URL=https://www.example.com DEPLOY_ENV=production npm run build && npm run 
 | Page copy, English and Arabic | `src/content/pages.ts`, plus `src/content/extra.ts` for How It Works, the Leak Guide and Our Engineer |
 | Engineer details and portrait | `engineer` in `src/config/business.ts`; put the photo in `src/assets/team/` and set `photo` to its file name |
 | Shared interface text (navigation, buttons, form, validation) | `src/i18n/ui.ts` |
+| WhatsApp enquiry messages (one per service, English and Arabic, ready to send) | `src/content/enquiries.ts` |
 | Privacy policy draft | `src/components/pages/PrivacyPage.astro` |
 | Page templates | `src/components/pages/` |
 | URL map | `src/i18n/routes.ts` |

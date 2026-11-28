@@ -1,4 +1,5 @@
 ---
+import { enquiryMessage, type EnquiryKey } from '../../content/enquiries';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import Sections from '../Sections.astro';
@@ -23,22 +24,19 @@ const ui = t(lang);
 const fee = business.inspectionFee?.[lang];
 const before = { ...c.beforeWork, after: fee ? [lang === 'ar' ? `رسوم الفحص: ${fee}.` : `Inspection fee: ${fee}.`] : undefined };
 const noticeLabel = lang === 'ar' ? 'ما قد تلاحظه:' : 'What you might notice:';
-// A way to enquire about each service: WhatsApp with the service named, otherwise Call, otherwise the contact page.
+// Each card opens its own ready-to-send WhatsApp message; otherwise Call, otherwise the contact page.
 const askLabel = lang === 'ar' ? 'استفسر عن هذه الخدمة' : 'Ask about this';
-const askHref = (title: string) => {
-  const msg =
-    lang === 'ar'
-      ? `السلام عليكم، أبي أستفسر عن: ${title}. أنا في حي [الحي]، ولاحظت [المشكلة] في [المكان].`
-      : `Hello LeakFix, I'd like to ask about: ${title}. I'm in [district]. I noticed [problem] in [location].`;
-  const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, msg) : null;
+const askHref = (key: EnquiryKey) => {
+  const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, enquiryMessage(key, lang)) : null;
   if (wa) return { href: wa, kind: 'whatsapp' as const };
   if (contact.phone && !contact.phone.demo) return { href: contact.phone.href, kind: 'call' as const };
   return { href: path('contact', lang), kind: 'page' as const };
 };
+const plumbingMessage = enquiryMessage('plumbing', lang);
 const service = serviceJsonLd({ name: c.h1, description: c.meta.description, url: absoluteUrl(path('plumbing', lang)), siteUrl, lang });
 ---
-<BaseLayout lang={lang} page="plumbing" title={c.meta.title} description={c.meta.description} jsonLd={[service]} whatsappMessage={c.whatsappMessage}>
-  <PageHero lang={lang} page="plumbing" h1={c.h1} intro={c.intro} image={repairPhoto} imageAlt={c.imageAlt} imageFocus="45% 50%" whatsappMessage={c.whatsappMessage} />
+<BaseLayout lang={lang} page="plumbing" title={c.meta.title} description={c.meta.description} jsonLd={[service]} whatsappMessage={plumbingMessage}>
+  <PageHero lang={lang} page="plumbing" h1={c.h1} intro={c.intro} image={repairPhoto} imageAlt={c.imageAlt} imageFocus="45% 50%" whatsappMessage={plumbingMessage} />
 
   <section class="section" aria-labelledby="work-title">
     <div class="wrap">
@@ -53,7 +51,7 @@ const service = serviceJsonLd({ name: c.h1, description: c.meta.description, url
                 <p class="notice"><span>{noticeLabel}</span> {w.notice}</p>
                 <p>{w.text}</p>
                 {(() => {
-                  const ask = askHref(w.title);
+                  const ask = askHref(w.enquiry);
                   return (
                     <a
                       class="ask"
@@ -95,7 +93,7 @@ const service = serviceJsonLd({ name: c.h1, description: c.meta.description, url
 
   <Faq faqs={c.faqs} title={ui.faqTitle} />
 
-  <CtaBand lang={lang} title={c.cta.title} text={c.cta.text} whatsappMessage={c.whatsappMessage} />
+  <CtaBand lang={lang} title={c.cta.title} text={c.cta.text} whatsappMessage={plumbingMessage} />
 </BaseLayout>
 
 <style>

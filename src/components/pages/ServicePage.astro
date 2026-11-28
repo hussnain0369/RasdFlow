@@ -1,4 +1,5 @@
 ---
+import { enquiryMessage } from '../../content/enquiries';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import Sections from '../Sections.astro';
@@ -59,7 +60,7 @@ const specificTitle = detection
   : lang === 'ar' ? 'خدمة إصلاح متخصصة' : 'Specific Repair Service';
 ---
 <BaseLayout lang={lang} page={kind} title={c.meta.title} description={c.meta.description} jsonLd={[service]}>
-  <PageHero lang={lang} page={kind} h1={c.h1} intro={c.intro} image={image} imageAlt={c.imageAlt} imageFocus={detection ? '62% 45%' : '45% 50%'} />
+  <PageHero lang={lang} page={kind} h1={c.h1} intro={c.intro} image={image} imageAlt={c.imageAlt} imageFocus={detection ? '62% 45%' : '45% 50%'} whatsappMessage={enquiryMessage(kind, lang)} />
 
   <div class:list={['section', { 'section--joined': !detection }]}>
     <div class="wrap">
@@ -116,7 +117,7 @@ const specificTitle = detection
     <Faq faqs={c.faqs} title={ui.faqTitle} />
   </div>
 
-  <CtaBand lang={lang} title={c.cta.title} text={c.cta.text} />
+  <CtaBand lang={lang} title={c.cta.title} text={c.cta.text} whatsappMessage={enquiryMessage(kind, lang)} />
 </BaseLayout>
 
 <style>

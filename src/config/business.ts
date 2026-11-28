@@ -1,4 +1,5 @@
 import { isProduction } from './site';
+import { enquiryMessage } from '../content/enquiries';
 
 /**
  * LeakFix business configuration — the single source of truth for business facts.
@@ -186,14 +187,11 @@ export const isDemoContact = Boolean(contact.phone?.demo || contact.whatsapp?.de
 
 export const hasDirectContact = Boolean(contact.phone || contact.whatsapp || contact.email);
 
-/** Pre-filled WhatsApp text so the business knows where the enquiry came from. */
+/** WhatsApp link to the configured LeakFix number with a ready-to-send message (general enquiry by default). */
 export function whatsappHref(lang: 'en' | 'ar', message?: string): string | null {
   if (!contact.whatsapp) return null;
   if (contact.whatsapp.demo) return contact.whatsapp.href;
-  const text =
-    message ??
-    (lang === 'ar'
-      ? 'السلام عليكم، أبي أستفسر عن تسرب مياه في الرياض.'
-      : 'Hello LeakFix, I would like to ask about a water leak in Riyadh.');
+  // Encoded exactly once, here. Messages live in src/content/enquiries.ts.
+  const text = message ?? enquiryMessage('general', lang);
   return `${contact.whatsapp.href}?text=${encodeURIComponent(text)}`;
 }

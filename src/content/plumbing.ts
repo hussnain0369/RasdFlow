@@ -1,5 +1,6 @@
 import type { Lang } from '../i18n/routes';
 import type { Faq, Meta, Section } from './pages';
+import type { EnquiryKey } from './enquiries';
 
 /**
  * Plumbing Services page. Only categories confirmed by the owner are listed:
@@ -13,13 +14,12 @@ export interface PlumbingPage {
   intro: string;
   imageAlt: string;
   workTitle: string;
-  work: { icon: 'fixture' | 'repair' | 'damp' | 'usage'; title: string; notice: string; text: string }[];
+  /** `enquiry`: the ready-to-send WhatsApp message this card opens. */
+  work: { icon: 'fixture' | 'repair' | 'damp' | 'usage'; enquiry: EnquiryKey; title: string; notice: string; text: string }[];
   hidden: { title: string; text: string; detectionLink: string; repairLink: string };
   beforeWork: Section;
   faqs: Faq[];
   cta: { title: string; text: string };
-  /** Pre-filled message for the page's general WhatsApp actions (hero, closing CTA, contact bar, menu). */
-  whatsappMessage: string;
 }
 
 const en: PlumbingPage = {
@@ -36,24 +36,28 @@ const en: PlumbingPage = {
   work: [
     {
       icon: 'fixture',
+      enquiry: 'kitchenBathroom',
       title: 'Kitchen and bathroom plumbing',
       notice: 'Water under the sink, a damp cabinet base, or a hose or valve that drips.',
       text: 'We look at dripping connections beneath sinks, leaking supply hoses, worn isolation valves and pipe fittings that can be reached without opening a wall.',
     },
     {
       icon: 'usage',
+      enquiry: 'taps',
       title: 'Taps and sanitary fixtures',
       notice: 'A tap that drips or will not shut off, a loose basin, a leaking bidet sprayer or a toilet cistern that keeps running.',
       text: 'We repair or replace mixer taps, basins, bidet sprayers and cistern parts. You can supply your own replacement fixture: tell us the model when you get in touch so we can check it suits the existing connection.',
     },
     {
       icon: 'repair',
+      enquiry: 'pipeFitting',
       title: 'Pipe and fitting replacement',
       notice: 'A joint that weeps, a valve that no longer seals, or a section of pipe that is damaged or corroded.',
       text: 'We replace damaged joints, valves and pipe sections. If the pipe runs behind a wall or under tiles, reaching it adds access work and affects the quote, so we explain that before the price is agreed.',
     },
     {
       icon: 'damp',
+      enquiry: 'blocked',
       title: 'Blocked sinks, basins and toilets',
       notice: 'Water that drains slowly or not at all from one sink, basin or toilet.',
       text: 'We clear blockages in individual fixtures. If several fixtures are slow at the same time, the cause may be further along a larger drainage line, so mention it when you contact us and we will tell you whether it is work we can take on.',
@@ -94,7 +98,6 @@ const en: PlumbingPage = {
     title: 'Talk to LeakFix About a Plumbing Job',
     text: 'Call or WhatsApp us with the fixture or pipe affected and what you have noticed.',
   },
-  whatsappMessage: 'Hi LeakFix, I need help with a plumbing problem in [district]. The affected fixture is [fixture].',
 };
 
 const ar: PlumbingPage = {
@@ -111,24 +114,28 @@ const ar: PlumbingPage = {
   work: [
     {
       icon: 'fixture',
+      enquiry: 'kitchenBathroom',
       title: 'سباكة المطابخ ودورات المياه',
       notice: 'مياه تحت المغسلة، أو رطوبة في قاعدة الخزانة، أو ليّ أو محبس يقطّر.',
       text: 'نفحص التوصيلات التي تقطّر أسفل المغاسل، واللّيّات المسرّبة، والمحابس التالفة، والوصلات التي يمكن الوصول إليها دون فتح الجدار.',
     },
     {
       icon: 'usage',
+      enquiry: 'taps',
       title: 'الخلاطات والأدوات الصحية',
       notice: 'حنفية تقطّر أو لا تُغلق، أو مغسلة غير ثابتة، أو شطّاف يسرّب، أو سيفون مرحاض يستمر في الجريان.',
       text: 'نصلح أو نستبدل الخلاطات والمغاسل والشطّافات وقطع السيفون. ويمكنك توفير القطعة البديلة بنفسك: أخبرنا بنوعها عند تواصلك معنا لنتأكد من مناسبتها للتوصيلة الموجودة.',
     },
     {
       icon: 'repair',
+      enquiry: 'pipeFitting',
       title: 'استبدال المواسير والوصلات',
       notice: 'وصلة ترشح، أو محبس لم يعد يُغلق بإحكام، أو جزء من ماسورة تالف أو متآكل.',
       text: 'نستبدل الوصلات والمحابس وأجزاء المواسير التالفة. وإذا كانت الماسورة خلف جدار أو تحت البلاط، فالوصول إليها يضيف أعمالًا تؤثر في السعر، ونوضّح لك ذلك قبل الاتفاق عليه.',
     },
     {
       icon: 'damp',
+      enquiry: 'blocked',
       title: 'تسليك انسداد المغاسل والمراحيض',
       notice: 'مياه تنصرف ببطء أو لا تنصرف من مغسلة أو مرحاض واحد.',
       text: 'نسلّك الانسداد في الأدوات الصحية المنفردة. وإذا كانت عدة أدوات بطيئة التصريف في الوقت نفسه، فقد يكون السبب في خط صرف أكبر، فاذكر ذلك عند تواصلك معنا وسنخبرك إن كان من الأعمال التي نقوم بها.',
@@ -169,7 +176,6 @@ const ar: PlumbingPage = {
     title: 'كلّم LeakFix بخصوص أعمال السباكة',
     text: 'اتصل بنا أو راسلنا عبر واتساب واذكر القطعة أو الماسورة المتأثرة وما لاحظته.',
   },
-  whatsappMessage: 'السلام عليكم، أحتاج مساعدة في مشكلة سباكة بحي [اسم الحي]. المشكلة في [مثل المغسلة أو الخلاط أو السيفون].',
 };
 
 export const plumbing = { en, ar } satisfies Record<Lang, PlumbingPage>;
