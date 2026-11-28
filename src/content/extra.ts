@@ -24,7 +24,7 @@ const engineerEn: EngineerPage = {
   },
   h1: 'Meet Our Engineer: Muhammad Faisal',
   intro:
-    'Engineer Muhammad Faisal carries out LeakFix\'s plumbing, leak investigation and repair work in Riyadh. Our engineer has 25 years of experience in plumbing, water leak detection and repair.',
+    'Engineer Muhammad Faisal carries out LeakFix\'s plumbing, leak investigation and repair work in Riyadh. Muhammad Faisal has 25 years of experience in plumbing, water leak detection and repair.',
   role: 'Engineer, LeakFix',
   facts: [],
   sections: [
@@ -62,7 +62,7 @@ const engineerAr: EngineerPage = {
   },
   h1: 'تعرّف على مهندسنا: المهندس محمد فيصل',
   intro:
-    'يتولى المهندس محمد فيصل أعمال السباكة وفحص تسربات المياه وإصلاحها لدى LeakFix في الرياض. لدى مهندسنا 25 عامًا من الخبرة في أعمال السباكة وكشف تسربات المياه وإصلاحها.',
+    'يتولى المهندس محمد فيصل أعمال السباكة وفحص تسربات المياه وإصلاحها لدى LeakFix في الرياض. لدى محمد فيصل 25 عامًا من الخبرة في أعمال السباكة وكشف تسربات المياه وإصلاحها.',
   role: 'مهندس، LeakFix',
   facts: [],
   sections: [

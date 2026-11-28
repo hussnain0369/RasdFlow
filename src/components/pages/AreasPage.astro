@@ -1,146 +1,77 @@
 ---
+/**
+ * Riyadh coverage: answers "Do you cover my district?" with one primary action.
+ * Districts are listed only when the owner has confirmed them (business.serviceDistricts).
+ * Booking details (tanks, floors, recent work, access) are discussed after the first enquiry.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
-import ContactActions from '../ContactActions.astro';
 import Icon from '../Icon.astro';
 import RelatedLinks from '../RelatedLinks.astro';
 import { content } from '../../content/pages';
 import { path, type Lang } from '../../i18n/routes';
-import { bookingQuestions } from '../../content/services';
-import { business } from '../../config/business';
+import { business, contact, whatsappHref } from '../../config/business';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const c = content[lang].areas;
-const q = bookingQuestions[lang];
 const districts = business.serviceDistricts.map((d) => d[lang]);
-const ar = lang === 'ar';
-const coverage = ar
-  ? {
-      title: districts.length ? 'الأحياء التي نخدمها في الرياض' : 'التغطية في الرياض',
-      text: districts.length
-        ? 'نخدم حاليًا الأحياء التالية. وإذا لم يكن حيّك في القائمة، تواصل معنا للتأكد من إمكانية الزيارة.'
-        : 'نستقبل الاستفسارات من مختلف أحياء الرياض، ونؤكد إمكانية الزيارة لكل طلب حسب الحي والموعد.',
-    }
-  : {
-      title: districts.length ? 'Riyadh Districts We Serve' : 'Coverage in Riyadh',
-      text: districts.length
-        ? 'We currently serve the districts below. If yours is not listed, contact us to check whether a visit can be arranged.'
-        : 'We take enquiries from across Riyadh and confirm availability for each visit by district and timing.',
-    };
+const listed = districts.length > 0;
+const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, c.message) : null;
+// Without WhatsApp, the one action falls back to the contact page.
+const action = wa
+  ? { href: wa, label: c.action, attrs: { 'data-contact': 'whatsapp', rel: 'noopener', target: '_blank' } }
+  : { href: path('contact', lang), label: c.action, attrs: {} };
 ---
 <BaseLayout lang={lang} page="areas" title={c.meta.title} description={c.meta.description}>
-  <PageHero lang={lang} page="areas" h1={c.h1} intro={c.intro} actions={false} />
-
-  <section class="section" aria-labelledby="include-title">
-    <div class="wrap areas-grid">
-      <div class="prose">
-        <p class="body">{c.body}</p>
-        <h2 class="cov-title">{coverage.title}</h2>
-        <p>{coverage.text}</p>
-        {districts.length > 0 && (
+  <PageHero lang={lang} page="areas" h1={c.h1} intro={listed ? c.listedIntro : c.answer}>
+    <Fragment slot="actions">
+      {
+        listed && (
           <ul class="districts">
-            {districts.map((d) => <li>{d}</li>)}
+            {districts.map((d) => <li><Icon name="pin" /><span>{d}</span></li>)}
           </ul>
-        )}
-      </div>
-      <div>
-        <h2 id="include-title">{q.title}</h2>
-        <ul class="checklist">
-          {q.items.map((item) => <li><Icon name="pin" /><span>{item}</span></li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--mist" aria-labelledby="availability-title">
-    <div class="wrap enquiry-band">
-      <div>
-        <h2 id="availability-title">{c.enquiryTitle}</h2>
-        <p>{c.enquiryText}</p>
-      </div>
-      <div class="band-actions">
-        <ContactActions lang={lang} fallback={false} />
-        <a class="link-arrow" href={path('contact', lang)}>
-          <span>{c.enquiryLink}</span>
-          <Icon name="arrow" />
+        )
+      }
+      {listed && <p class="other">{c.listedOther}</p>}
+      <div class="btn-row">
+        <a class="btn" href={action.href} {...action.attrs}>
+          {wa && <Icon name="chat" />}
+          <span>{action.label}</span>
         </a>
       </div>
-    </div>
-  </section>
+    </Fragment>
+  </PageHero>
 
   <div class="wrap">
-    <RelatedLinks lang={lang} pages={['detection', 'hidden', 'underground', 'repair', 'contact']} />
+    <RelatedLinks lang={lang} pages={['detection', 'hidden', 'underground', 'repair', 'plumbing', 'contact']} />
   </div>
 </BaseLayout>
 
 <style>
-  .areas-grid {
-    display: grid;
-    gap: 3rem;
-  }
-  @media (min-width: 56rem) {
-    .areas-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-    }
-  }
-  .cov-title {
-    font-size: var(--step-2);
-    margin-block-start: 2rem;
-  }
   .districts {
-    columns: 2;
-    column-gap: 2rem;
-  }
-  .body {
-    font-size: var(--step-1);
-    line-height: 1.6;
-  }
-  h2 {
-    font-size: var(--step-2);
-  }
-  .checklist {
     list-style: none;
-    margin: 1.5rem 0 0;
+    margin: 0 0 1.25rem;
     padding: 0;
-    border-block-start: 2px solid var(--navy);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.5rem 1.5rem;
   }
-  .checklist li {
+  .districts li {
     display: flex;
-    gap: 0.9rem;
-    align-items: flex-start;
-    padding-block: 1rem;
-    border-block-end: 1px solid var(--line);
+    gap: 0.5rem;
+    align-items: center;
   }
-  .checklist :global(svg) {
-    width: 1.4rem;
-    height: 1.4rem;
+  .districts :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
     color: var(--blue);
     flex: none;
-    margin-block-start: 0.2rem;
   }
-  .enquiry-band {
-    display: grid;
-    gap: 2rem;
-    align-items: end;
-  }
-  .enquiry-band p {
-    margin-block-start: 1rem;
-    max-width: 34rem;
-  }
-  .band-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-  }
-  @media (min-width: 56rem) {
-    .enquiry-band {
-      grid-template-columns: 1.3fr 1fr;
-      gap: 4rem;
-    }
+  .other {
+    margin-block-end: 1.25rem;
+    max-width: 38rem;
   }
 </style>

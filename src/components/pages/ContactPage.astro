@@ -1,50 +1,47 @@
 ---
+/**
+ * Contact: one primary action (a pre-filled WhatsApp message), with the phone number,
+ * WhatsApp number and email listed below. The enquiry form appears when it is configured.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import ContactMethods from '../ContactMethods.astro';
 import EnquiryForm from '../EnquiryForm.astro';
+import Icon from '../Icon.astro';
+import ContactActions from '../ContactActions.astro';
 import { content } from '../../content/pages';
 import type { Lang } from '../../i18n/routes';
 import { formEnabled } from '../../config/site';
-import { hasDirectContact, contact, whatsappHref } from '../../config/business';
-import Icon from '../Icon.astro';
+import { contact, whatsappHref } from '../../config/business';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const c = content[lang].contact;
-const starterWa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, c.starter) : null;
+const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, c.message) : null;
 ---
-<BaseLayout lang={lang} page="contact" title={c.meta.title} description={c.meta.description}>
-  <PageHero lang={lang} page="contact" h1={c.h1} intro={c.intro} />
+<BaseLayout lang={lang} page="contact" title={c.meta.title} description={c.meta.description} whatsappMessage={c.message}>
+  <PageHero lang={lang} page="contact" h1={c.h1} intro={c.intro}>
+    <Fragment slot="actions">
+      {
+        wa ? (
+          <div class="btn-row">
+            <a class="btn" href={wa} data-contact="whatsapp" rel="noopener" target="_blank">
+              <Icon name="chat" />
+              <span>{c.action}</span>
+            </a>
+          </div>
+        ) : (
+          <ContactActions lang={lang} fallback={false} />
+        )
+      }
+    </Fragment>
+  </PageHero>
   <section class="section">
     <div class:list={['wrap', 'contact-grid', { 'with-form': formEnabled }]}>
       <div class="side">
-        <ContactMethods lang={lang} notice={!formEnabled} />
-        {
-          (hasDirectContact || formEnabled) && (
-            <div class="tips">
-              <h2>{c.tipsTitle}</h2>
-              <ul>
-                {c.tips.map((tip) => <li>{tip}</li>)}
-              </ul>
-            </div>
-          )
-        }
-        <div class="starter">
-          <h2>{c.starterTitle}</h2>
-          <p>{c.starterText}</p>
-          <p class="starter-text"><q>{c.starter}</q></p>
-          {
-            starterWa && (
-              <a class="btn btn--ghost" href={starterWa} data-contact="whatsapp" rel="noopener" target="_blank">
-                <Icon name="chat" />
-                <span>{c.starterBtn}</span>
-              </a>
-            )
-          }
-        </div>
+        <ContactMethods lang={lang} notice={!formEnabled} whatsappMessage={c.message} />
       </div>
       {formEnabled && <div><EnquiryForm lang={lang} /></div>}
     </div>
@@ -66,34 +63,5 @@ const starterWa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang
   .side {
     display: grid;
     gap: 2.5rem;
-  }
-  .starter h2 {
-    font-size: var(--step-1);
-    margin-block-end: 0.5rem;
-  }
-  .starter-text {
-    margin-block: 0.75rem 1rem;
-    padding: 1rem 1.25rem;
-    background: var(--mist);
-    border-inline-start: 3px solid var(--blue);
-    font-weight: 600;
-    color: var(--navy);
-  }
-  .starter-text q {
-    quotes: none;
-  }
-  .tips h2 {
-    font-size: var(--step-1);
-    margin-block-end: 0.75rem;
-  }
-  .tips ul {
-    padding-inline-start: 1.25rem;
-    margin: 0;
-  }
-  .tips li + li {
-    margin-block-start: 0.4rem;
-  }
-  .tips li::marker {
-    color: var(--blue);
   }
 </style>

@@ -11,10 +11,12 @@ import type { Lang } from '../i18n/routes';
 
 interface Props {
   lang: Lang;
+  /** Page-specific pre-filled WhatsApp message for the general WhatsApp actions. */
+  whatsappMessage?: string;
 }
-const { lang } = Astro.props;
+const { lang, whatsappMessage } = Astro.props;
 const ui = t(lang);
-const wa = whatsappHref(lang);
+const wa = whatsappHref(lang, whatsappMessage);
 ---
 {
   (contact.phone || wa || contact.email) && (

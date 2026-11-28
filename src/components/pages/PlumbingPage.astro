@@ -37,8 +37,8 @@ const askHref = (title: string) => {
 };
 const service = serviceJsonLd({ name: c.h1, description: c.meta.description, url: absoluteUrl(path('plumbing', lang)), siteUrl, lang });
 ---
-<BaseLayout lang={lang} page="plumbing" title={c.meta.title} description={c.meta.description} jsonLd={[service]}>
-  <PageHero lang={lang} page="plumbing" h1={c.h1} intro={c.intro} image={repairPhoto} imageAlt={c.imageAlt} imageFocus="45% 50%" />
+<BaseLayout lang={lang} page="plumbing" title={c.meta.title} description={c.meta.description} jsonLd={[service]} whatsappMessage={c.whatsappMessage}>
+  <PageHero lang={lang} page="plumbing" h1={c.h1} intro={c.intro} image={repairPhoto} imageAlt={c.imageAlt} imageFocus="45% 50%" whatsappMessage={c.whatsappMessage} />
 
   <section class="section" aria-labelledby="work-title">
     <div class="wrap">
@@ -95,7 +95,7 @@ const service = serviceJsonLd({ name: c.h1, description: c.meta.description, url
 
   <Faq faqs={c.faqs} title={ui.faqTitle} />
 
-  <CtaBand lang={lang} title={c.cta.title} text={c.cta.text} />
+  <CtaBand lang={lang} title={c.cta.title} text={c.cta.text} whatsappMessage={c.whatsappMessage} />
 </BaseLayout>
 
 <style>

@@ -8,8 +8,10 @@ interface Props {
   id?: string;
   /** One enquiry button instead of Call and WhatsApp side by side. */
   single?: boolean;
+  /** Page-specific pre-filled WhatsApp message for the general WhatsApp actions. */
+  whatsappMessage?: string;
 }
-const { lang, title, text, id = 'cta', single = false } = Astro.props;
+const { lang, title, text, id = 'cta', single = false, whatsappMessage } = Astro.props;
 ---
 <section class="cta-band" aria-labelledby={`${id}-title`}>
   <div class="wrap cta-inner">
@@ -17,7 +19,7 @@ const { lang, title, text, id = 'cta', single = false } = Astro.props;
       <h2 id={`${id}-title`}>{title}</h2>
       <p>{text}</p>
     </div>
-    <ContactActions lang={lang} tone="dark" single={single} />
+    <ContactActions lang={lang} tone="dark" single={single} whatsappMessage={whatsappMessage} />
   </div>
 </section>
 

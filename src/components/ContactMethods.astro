@@ -9,10 +9,12 @@ interface Props {
   lang: Lang;
   /** Show a pending notice when no method is configured. */
   notice?: boolean;
+  /** Page-specific pre-filled WhatsApp message. */
+  whatsappMessage?: string;
 }
-const { lang, notice = true } = Astro.props;
+const { lang, notice = true, whatsappMessage } = Astro.props;
 const ui = t(lang);
-const wa = whatsappHref(lang);
+const wa = whatsappHref(lang, whatsappMessage);
 const any = contact.phone || wa || contact.email;
 ---
 {

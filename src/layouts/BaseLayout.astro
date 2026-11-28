@@ -21,9 +21,11 @@ interface Props {
   /** Extra JSON-LD objects built only from visible, verified content. */
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** Page-specific pre-filled WhatsApp message for the general WhatsApp actions. */
+  whatsappMessage?: string;
 }
 
-const { lang, page, title, description, jsonLd = [], noindex = false } = Astro.props;
+const { lang, page, title, description, jsonLd = [], noindex = false, whatsappMessage } = Astro.props;
 const ui = t(lang);
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const robots = !indexable || noindex || (page && noindexPages.includes(page)) ? 'noindex, nofollow' : 'index, follow';
@@ -108,12 +110,12 @@ const fabCountMobile = [contact.phone, contact.whatsapp].filter(Boolean).length;
   </head>
   <body>
     <a class="skip-link" href="#main">{ui.skip}</a>
-    <Header lang={lang} page={page} />
+    <Header lang={lang} page={page} whatsappMessage={whatsappMessage} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} />
-    <ContactBar lang={lang} />
+    <Footer lang={lang} whatsappMessage={whatsappMessage} />
+    <ContactBar lang={lang} whatsappMessage={whatsappMessage} />
     {isDemoContact && <TrialNotice lang={lang} />}
   </body>
 </html>

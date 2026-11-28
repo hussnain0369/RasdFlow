@@ -10,13 +10,15 @@ import { buildMenu, type MenuGroup, type MenuLink } from '../i18n/menu';
 interface Props {
   lang: Lang;
   page: PageKey | null;
+  /** Page-specific pre-filled WhatsApp message for the general WhatsApp actions. */
+  whatsappMessage?: string;
 }
-const { lang, page } = Astro.props;
+const { lang, page, whatsappMessage } = Astro.props;
 const ui = t(lang);
 const alt = otherLang(lang);
 const switchHref = path(page ?? 'home', alt);
 // One menu for the desktop bar and the mobile drawer: Home, Services, About Us, Contact Us.
-const menu = buildMenu(lang);
+const menu = buildMenu(lang, whatsappMessage);
 const isCurrent = (g: MenuGroup) => page !== null && (g.overview === page || g.links.some((l) => l.key === page));
 const current = (l: MenuLink) => (l.key !== null && l.key === page ? 'page' : undefined);
 const linkAttrs = (l: MenuLink) =>

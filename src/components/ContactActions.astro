@@ -17,10 +17,12 @@ interface Props {
   fallback?: string | false;
   /** One enquiry button only: WhatsApp when configured, otherwise Call. */
   single?: boolean;
+  /** Page-specific pre-filled WhatsApp message for the general WhatsApp actions. */
+  whatsappMessage?: string;
 }
-const { lang, tone = 'light', callLabel, whatsappLabel, fallback, single = false } = Astro.props;
+const { lang, tone = 'light', callLabel, whatsappLabel, fallback, single = false, whatsappMessage } = Astro.props;
 const ui = t(lang);
-const wa = whatsappHref(lang);
+const wa = whatsappHref(lang, whatsappMessage);
 const primary = tone === 'dark' ? 'btn btn--on-dark' : 'btn';
 const secondary = tone === 'dark' ? 'btn btn--ghost-dark' : 'btn btn--ghost';
 const fallbackLabel = fallback === undefined ? ui.nav.contact : fallback;

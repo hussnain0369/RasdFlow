@@ -18,6 +18,8 @@ export interface PlumbingPage {
   beforeWork: Section;
   faqs: Faq[];
   cta: { title: string; text: string };
+  /** Pre-filled message for the page's general WhatsApp actions (hero, closing CTA, contact bar, menu). */
+  whatsappMessage: string;
 }
 
 const en: PlumbingPage = {
@@ -92,6 +94,7 @@ const en: PlumbingPage = {
     title: 'Talk to LeakFix About a Plumbing Job',
     text: 'Call or WhatsApp us with the fixture or pipe affected and what you have noticed.',
   },
+  whatsappMessage: 'Hi LeakFix, I need help with a plumbing problem in [district]. The affected fixture is [fixture].',
 };
 
 const ar: PlumbingPage = {
@@ -166,6 +169,7 @@ const ar: PlumbingPage = {
     title: 'كلّم LeakFix بخصوص أعمال السباكة',
     text: 'اتصل بنا أو راسلنا عبر واتساب واذكر القطعة أو الماسورة المتأثرة وما لاحظته.',
   },
+  whatsappMessage: 'السلام عليكم، أحتاج مساعدة في مشكلة سباكة بحي [اسم الحي]. المشكلة في [مثل المغسلة أو الخلاط أو السيفون].',
 };
 
 export const plumbing = { en, ar } satisfies Record<Lang, PlumbingPage>;

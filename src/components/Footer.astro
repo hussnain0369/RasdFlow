@@ -8,10 +8,12 @@ import { feedbackEnabled } from '../config/site';
 
 interface Props {
   lang: Lang;
+  /** Page-specific pre-filled WhatsApp message for the general WhatsApp actions. */
+  whatsappMessage?: string;
 }
-const { lang } = Astro.props;
+const { lang, whatsappMessage } = Astro.props;
 const ui = t(lang);
-const wa = whatsappHref(lang);
+const wa = whatsappHref(lang, whatsappMessage);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">

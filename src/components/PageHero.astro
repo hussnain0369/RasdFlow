@@ -15,8 +15,10 @@ interface Props {
   actions?: boolean;
   /** Keeps the subject in view when the image is cropped on small screens. */
   imageFocus?: string;
+  /** Page-specific pre-filled WhatsApp message for the general WhatsApp actions. */
+  whatsappMessage?: string;
 }
-const { lang, page, h1, intro, image, imageAlt = '', actions = true, imageFocus = '50% 50%' } = Astro.props;
+const { lang, page, h1, intro, image, imageAlt = '', actions = true, imageFocus = '50% 50%', whatsappMessage } = Astro.props;
 const ui = t(lang);
 ---
 <section class:list={['page-hero', { 'has-image': image }]} aria-labelledby="page-title">
@@ -29,7 +31,13 @@ const ui = t(lang);
       </nav>
       <h1 id="page-title">{h1}</h1>
       <p class="lede">{intro}</p>
-      {actions && <div class="hero-actions"><ContactActions lang={lang} fallback={false} /></div>}
+      {
+        Astro.slots.has('actions') ? (
+          <div class="hero-actions"><slot name="actions" /></div>
+        ) : (
+          actions && <div class="hero-actions"><ContactActions lang={lang} fallback={false} whatsappMessage={whatsappMessage} /></div>
+        )
+      }
     </div>
     {
       image && (

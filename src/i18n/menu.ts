@@ -21,7 +21,7 @@ export interface MenuGroup {
   links: MenuLink[];
 }
 
-export function buildMenu(lang: Lang): { home: MenuLink; groups: MenuGroup[] } {
+export function buildMenu(lang: Lang, whatsappMessage?: string): { home: MenuLink; groups: MenuGroup[] } {
   const ui = t(lang);
   const label = (key: PageKey) => ui.menuLabels[key] ?? (key === 'plumbing' ? ui.plumbingLong : ui.nav[key]);
   const page = (key: PageKey): MenuLink => ({ href: path(key, lang), label: label(key), key });
@@ -29,7 +29,7 @@ export function buildMenu(lang: Lang): { home: MenuLink; groups: MenuGroup[] } {
   // Call and WhatsApp are direct actions using the configured business number (never trial placeholders).
   const actions: MenuLink[] = [];
   if (contact.phone && !contact.phone.demo) actions.push({ href: contact.phone.href, label: ui.call, key: null, action: 'call' });
-  const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang) : null;
+  const wa = contact.whatsapp && !contact.whatsapp.demo ? whatsappHref(lang, whatsappMessage) : null;
   if (wa) actions.push({ href: wa, label: ui.whatsappShort, key: null, action: 'whatsapp' });
 
   return {

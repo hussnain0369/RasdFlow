@@ -51,19 +51,20 @@ const homeEn = {
   },
   services: {
     title: 'Which Service Do You Need?',
+    specialistLabel: 'Specialist pages',
     plumbing: {
       title: 'Plumbing',
-      text: 'For a fixture or pipe you can see: a dripping tap, a leaking hose under the sink, a cistern that keeps running or a blocked basin.',
+      text: 'For a fixture or pipe you can see: a dripping tap, a leaking hose under the sink, a cistern that keeps running or a blocked sink, basin or toilet.',
       link: 'Explore Plumbing Services',
     },
     detection: {
       title: 'Water Leak Detection',
-      text: 'When you see damp, hear running water or your water use has gone up, and you do not know where the leak is.',
+      text: 'When you see damp, hear running water when everything is off, or your water use has gone up without explanation, and the source is unknown.',
       link: 'Explore Leak Detection',
     },
     repair: {
       title: 'Water Leak Repair',
-      text: 'When the leak has already been found and the pipe or connection needs repairing.',
+      text: 'When the source of the leak has already been identified and the pipe or connection needs repairing.',
       link: 'Explore Leak Repair',
       alt: 'A technician tightens a brass valve connection under a washbasin using two spanners',
     },
@@ -154,19 +155,20 @@ const homeAr: Home = {
   },
   services: {
     title: 'أي خدمة تحتاج؟',
+    specialistLabel: 'صفحات متخصصة',
     plumbing: {
       title: 'السباكة',
-      text: 'لقطعة أو ماسورة تراها: حنفية تقطّر، أو ليّ يسرّب تحت المغسلة، أو سيفون يستمر في الجريان، أو مغسلة مسدودة.',
+      text: 'لقطعة أو ماسورة تراها: حنفية تقطّر، أو ليّ يسرّب تحت المغسلة، أو سيفون يستمر في الجريان، أو انسداد في مغسلة أو مرحاض.',
       link: 'تعرّف على خدمات السباكة',
     },
     detection: {
       title: 'كشف تسربات المياه',
-      text: 'عندما ترى رطوبة أو تسمع صوت جريان مياه أو يرتفع استهلاكك، ولا تعرف مكان التسرب.',
+      text: 'عندما ترى رطوبة، أو تسمع صوت جريان مياه والصنابير مغلقة، أو يرتفع استهلاكك دون سبب واضح، ولا تعرف مصدر التسرب.',
       link: 'تعرّف على خدمة كشف التسربات',
     },
     repair: {
       title: 'إصلاح تسربات المياه',
-      text: 'عندما يكون مكان التسرب معروفًا وتحتاج الماسورة أو الوصلة إلى إصلاح.',
+      text: 'عندما يكون مصدر التسرب قد حُدِّد وتحتاج الماسورة أو الوصلة إلى إصلاح.',
       link: 'تعرّف على خدمة إصلاح التسربات',
       alt: 'فنّي يشدّ وصلة محبس نحاسية أسفل مغسلة باستخدام مفتاحين',
     },
@@ -538,18 +540,15 @@ const areasEn = {
       'Check whether LeakFix can visit your property in Riyadh for water leak detection or repair. Send your district and a short description of the problem.',
   },
   h1: 'Water Leak Services Across Riyadh',
-  intro: 'Contact LeakFix to check water leak detection and repair availability at your property in Riyadh.',
-  body: 'LeakFix carries out plumbing, leak detection and repair visits across Riyadh, in villas, apartments and commercial properties.',
-  checklistTitle: 'What to include in your message',
-  checklist: [
-    'Your district and the property location.',
-    'The type of property: villa, apartment or commercial.',
-    'A brief description of the problem.',
-    'Any access arrangements, such as a building manager, security desk or tenant.',
-  ],
-  enquiryTitle: 'Check availability for your property',
-  enquiryText: 'Send your district and a brief description of the problem on WhatsApp so we can confirm availability.',
-  enquiryLink: 'Go to the contact page',
+  /** Shown when no owner-confirmed district list exists. */
+  answer:
+    'LeakFix provides plumbing, leak detection and repair visits in Riyadh. Send your district and a short description of the problem on WhatsApp, and we’ll confirm whether a visit is available.',
+  /** Shown above an owner-confirmed district list. */
+  listedIntro: 'LeakFix regularly serves these districts in Riyadh:',
+  listedOther: 'District not listed? Send it with a short description of the problem on WhatsApp, and we’ll confirm whether a visit is available.',
+  action: 'Check my district on WhatsApp',
+  /** Pre-filled WhatsApp message. */
+  message: 'Hi LeakFix, do you cover [district] in Riyadh? The problem is [short description].',
 };
 
 const areasAr: typeof areasEn = {
@@ -559,18 +558,12 @@ const areasAr: typeof areasEn = {
       'تحقّق من إمكانية زيارة LeakFix لعقارك في الرياض لكشف تسربات المياه أو إصلاحها. أرسل اسم الحي ووصفًا مختصرًا للمشكلة.',
   },
   h1: 'خدمات تسربات المياه في أنحاء الرياض',
-  intro: 'تواصل مع LeakFix للتحقق من توفر خدمة كشف تسربات المياه وإصلاحها في عقارك بالرياض.',
-  body: 'تنفّذ LeakFix زيارات السباكة وكشف التسربات وإصلاحها في أنحاء الرياض، في الفلل والشقق والعقارات التجارية.',
-  checklistTitle: 'ما الذي تذكره في رسالتك',
-  checklist: [
-    'اسم الحي وموقع العقار.',
-    'نوع العقار: فيلا أو شقة أو عقار تجاري.',
-    'وصف مختصر للمشكلة.',
-    'أي ترتيبات للدخول، مثل إدارة المبنى أو الحراسة أو المستأجر.',
-  ],
-  enquiryTitle: 'تحقّق من إمكانية الزيارة لعقارك',
-  enquiryText: 'أرسل اسم الحي ووصفًا مختصرًا للمشكلة عبر واتساب لنتأكد من إمكانية ترتيب زيارة.',
-  enquiryLink: 'انتقل إلى صفحة التواصل',
+  answer:
+    'تقدّم LeakFix زيارات السباكة وكشف التسربات وإصلاحها في الرياض. أرسل اسم حيّك ووصفًا مختصرًا للمشكلة عبر واتساب، وسنؤكد لك إمكانية الزيارة.',
+  listedIntro: 'تخدم LeakFix بانتظام هذه الأحياء في الرياض:',
+  listedOther: 'حيّك غير موجود في القائمة؟ أرسل اسمه مع وصف مختصر للمشكلة عبر واتساب، وسنؤكد لك إمكانية الزيارة.',
+  action: 'استفسر عن التغطية في حيّك',
+  message: 'السلام عليكم، هل تغطون حي [اسم الحي] في الرياض؟ المشكلة: [وصف مختصر].',
 };
 
 const aboutEn = {
@@ -644,16 +637,9 @@ const contactEn = {
   },
   h1: 'Contact LeakFix',
   intro: 'Tell us about your water leak and where the property is located in Riyadh.',
-  tipsTitle: 'Helpful details to include',
-  tips: [
-    'Your district and the property type.',
-    'Where you see water or damp, and when it started.',
-    'Whether the source of the leak is already known.',
-  ],
-  starterTitle: 'Not sure what to write?',
-  starterText: 'Copy this message starter and fill in the brackets:',
-  starter: 'I’m in [district]. I noticed [problem] in [location].',
-  starterBtn: 'Start this message on WhatsApp',
+  action: 'Describe your problem on WhatsApp',
+  /** Pre-filled WhatsApp message opened by the Contact page button. */
+  message: 'Hi LeakFix, I’m in [district] in Riyadh. I noticed [problem] in [location].',
 };
 
 const contactAr: typeof contactEn = {
@@ -664,16 +650,8 @@ const contactAr: typeof contactEn = {
   },
   h1: 'تواصل مع LeakFix',
   intro: 'أخبرنا عن تسرب المياه وموقع العقار في الرياض.',
-  tipsTitle: 'تفاصيل تساعدنا',
-  tips: [
-    'اسم الحي ونوع العقار.',
-    'أين تظهر المياه أو الرطوبة، ومتى بدأت المشكلة.',
-    'هل مصدر التسرب معروف مسبقًا.',
-  ],
-  starterTitle: 'لا تعرف ماذا تكتب؟',
-  starterText: 'انسخ بداية الرسالة هذه وأكمل ما بين الأقواس:',
-  starter: 'أنا في حي [الحي]. لاحظت [المشكلة] في [المكان].',
-  starterBtn: 'ابدأ هذه الرسالة عبر واتساب',
+  action: 'اشرح مشكلتك عبر واتساب',
+  message: 'السلام عليكم، أنا في حي [اسم الحي] بالرياض. لاحظت [المشكلة] في [المكان].',
 };
 
 export const content = {
