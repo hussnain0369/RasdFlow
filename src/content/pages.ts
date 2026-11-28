@@ -229,6 +229,8 @@ export interface ServicePage {
   meta: Meta;
   h1: string;
   intro: string;
+  /** Question and answer shown above the main Call and WhatsApp buttons. */
+  heroQa?: { q: string; a: string };
   imageAlt: string;
   sections: Section[];
   faqs: Faq[];
@@ -245,6 +247,10 @@ const detectionEn: ServicePage = {
   intro:
     'A leak is not always visible at the point where water appears. Moisture can travel through surrounding materials, making the source difficult to identify. LeakFix helps investigate suspected water leaks so the next step can be based on the findings.',
   imageAlt: 'Illustration of thermal imaging: a technician points a handheld infrared camera at a bathroom wall with a damp stain near the floor',
+  heroQa: {
+    q: 'What does the inspection include?',
+    a: 'The engineer checks accessible pipework and selects tests based on the signs of a leak. He explains the findings to you, including whether he has located the leak or narrowed it down to an area. We discuss the visit fee and expected costs with you by phone before the visit. If a repair is needed, we explain the work and agree the price with you before starting.',
+  },
   sections: [
     {
       title: 'When an Inspection May Help',
@@ -318,6 +324,10 @@ const detectionAr: ServicePage = {
   intro:
     'لا يكون مصدر التسرب دائمًا في المكان الذي تظهر فيه المياه؛ فالرطوبة قد تنتقل عبر المواد المحيطة، فيصعب تحديد مصدرها. تساعدك LeakFix في فحص التسربات المشتبه بها حتى تُبنى الخطوة التالية على نتائج واضحة.',
   imageAlt: 'صورة توضيحية للتصوير الحراري: فنّي يوجّه كاميرا حرارية محمولة نحو جدار حمّام عليه أثر رطوبة قرب الأرضية',
+  heroQa: {
+    q: 'ماذا يشمل فحص تسربات المياه؟',
+    a: 'يفحص المهندس المواسير التي يمكن الوصول إليها، ويختار الاختبارات المناسبة بحسب علامات التسرب. ثم يشرح لك النتائج ويوضح ما إذا كان قد حدّد مكان التسرب بدقة أو حصره في منطقة معيّنة. نناقش معك رسوم الزيارة والتكاليف المتوقعة هاتفيًا قبل الزيارة. وإذا لزم الإصلاح، نوضح لك العمل المطلوب ونتفق معك على السعر قبل البدء.',
+  },
   sections: [
     {
       title: 'متى يفيد الفحص؟',
