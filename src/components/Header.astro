@@ -326,6 +326,21 @@ const linkAttrs = (l: MenuLink) =>
     min-height: 4.5rem;
     padding-block: 0.6rem;
   }
+  /* The white bar keeps the English layout in both languages: logo far left, language switch,
+     menu button far right, hamburger icon before the label. Only this row is fixed to LTR; the
+     page content, top strip and drawer keep the page direction. */
+  .header-inner {
+    direction: ltr;
+  }
+  /* Text and the desktop link list inside the bar still follow the page language. */
+  .brand-tag,
+  .lang-switch span,
+  .menu-label {
+    unicode-bidi: isolate;
+  }
+  :global([dir='rtl']) .site-nav {
+    direction: rtl;
+  }
   .brand {
     display: flex;
     flex-direction: column;
